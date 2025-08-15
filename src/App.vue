@@ -1,17 +1,18 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <umo-editor v-bind="options" />
 </template>
 
-<script>
-import HelloWorld from './components/HelloWorld.vue'
+<script setup>
+import { UmoEditor } from '@umoteam/editor'
+import { ref } from 'vue'
 
-export default {
-  name: 'App',
-  components: {
-    HelloWorld
+const options = ref({
+  locale: 'en-US',
+  // Add error boundary for editor
+  onError: (error) => {
+    console.warn('UMO Editor error:', error);
   }
-}
+})
 </script>
 
 <style>
